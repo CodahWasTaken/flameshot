@@ -89,11 +89,11 @@ public:
     }
 };
 
-// Converters must be created after QGuiApplication; the instance registers
-// itself globally and lives for the rest of the process.
 void ensureEncodedImageUtiConverter()
 {
-    static EncodedImageUtiConverter converter;
+    // Qt owns the registered converter and deletes it during GUI shutdown.
+    [[maybe_unused]] static auto* const converter =
+      new EncodedImageUtiConverter;
 }
 } // namespace
 
